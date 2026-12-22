@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO PRINCIPAL -->
+    <title>Vidriería Gomez Glass | Vidrios, Aluminio y Policarbonato</title>
+
+    <meta name="description"
+        content="Vidriería Gomez Glass: venta de vidrios, perfiles de aluminio, policarbonato, accesorios y servicios de instalación. Calidad, seguridad y soluciones para tu hogar y negocio.">
+
+    <meta name="keywords"
+        content="Vidriería Gomez Glass, vidrios, vidriería, perfiles de aluminio, policarbonato, accesorios para vidrio, instalación de vidrios">
+
+    <meta name="author" content="Vidriería Gomez Glass">
+    <meta name="robots" content="index, follow">
+
+    <!-- COLOR DEL NAVEGADOR -->
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="img/icono.png">
+    <link rel="apple-touch-icon" href="img/icono.png">
+
+    <!-- OPEN GRAPH: FACEBOOK Y WHATSAPP -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vidriería Gomez Glass | Vidrios y Aluminio">
+    <meta property="og:description"
+        content="Descubre nuestros productos y servicios en vidrio, aluminio y policarbonato. Soluciones de calidad para tus proyectos.">
+    <meta property="og:image" content="img/icono.png">
+    <meta property="og:locale" content="es_PE">
+    <meta property="og:site_name" content="Vidriería Gomez Glass">
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/contacto.css">
+
+    <style>
+        /* BOTONES FLOTANTES LATERALES */
+        .redes-flotantes {
+            position: fixed;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            z-index: 99999;
+        }
+
+        .red-social {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff !important;
+            text-decoration: none !important;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+            transition: all 0.3s ease;
+        }
+
+        .red-social:hover {
+            transform: scale(1.13);
+        }
+
+        .red-social svg {
+            width: 25px;
+            height: 25px;
+            fill: currentColor;
+        }
+
+        .whatsapp-flotante {
+            background: #25D366;
+        }
+
+        .facebook-flotante {
+            background: #1877F2;
+        }
+
+        .tiktok-flotante {
+            background: #111;
+        }
+
+        /* BOTONES DENTRO DE CONTACTO */
+        .contact-social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .contact-social-buttons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px;
+            color: #fff !important;
+            text-decoration: none !important;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .contact-social-buttons a:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+        }
+
+        .btn-facebook {
+            background: #1877F2;
+        }
+
+        .btn-tiktok {
+            background: #111;
+        }
+
+        @media screen and (max-width: 749px) {
+            .redes-flotantes {
+                right: 10px;
+                gap: 10px;
+            }
+
+            .red-social {
+                width: 43px;
+                height: 43px;
+            }
+
+            .red-social svg {
+                width: 22px;
+                height: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <!-- LOGO -->
+        <a href="index.html" class="nav-logo">
+            <img class="logo" src="img/logo.png" alt="Logo de MiWeb">
+        </a>
+
+        <!-- BOTÓN HAMBURGUESA -->
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- MENÚ -->
+        <ul class="nav-menu" id="navMenu">
+            <li>
+                <a href="index.html" class="nav-link active">Inicio</a>
+            </li>
+
+            <li>
+                <a href="productos.html" class="nav-link">Productos</a>
+            </li>
+
+            <li>
+                <a href="contacto.html" class="nav-link">Contacto</a>
+            </li>
+        </ul>
+
+    </div>
+</nav>
+
+<style>
+/* ===============================
+   NAVBAR
+================================ */
+
+
+.navbar {
+    width: 100%;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.nav-container {
+    max-width: 1200px;
+    height: 75px;
+    margin: auto;
+    padding: 0 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO */
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo img {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* MENÚ */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #2563eb;
+}
+
+/* BOTÓN HAMBURGUESA */
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 25px;
+    height: 3px;
+    background: #222;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+/* ===============================
+   RESPONSIVE MÓVIL
+================================ */
+
+@media (max-width: 768px) {
+
+    .nav-container {
+        height: 65px;
+        padding: 0 20px;
+    }
+
+    .nav-logo img {
+        width: 120px;
+    }
+
+    .nav-toggle {
+        display: flex;
+        z-index: 1001;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 65px;
+        left: 0;
+
+        width: 100%;
+        background: #fff;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+
+        padding: 10px 0;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+
+        transition: 0.3s ease;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-menu.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-menu li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 18px;
+    }
+
+    /* ANIMACIÓN HAMBURGUESA */
+
+    .nav-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+}
+</style>
+
+<script>
+
+const navToggle = document.getElementById("navToggle");
+const navMenu = document.getElementById("navMenu");
+const navLinks = document.querySelectorAll(".nav-link");
+
+// Abrir y cerrar menú móvil
+navToggle.addEventListener("click", () => {
+    navToggle.classList.toggle("active");
+    navMenu.classList.toggle("show");
+});
+
+// Cerrar menú al seleccionar un enlace
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        navToggle.classList.remove("active");
+        navMenu.classList.remove("show");
+    });
+});
+
+// Cerrar menú al hacer clic fuera
+document.addEventListener("click", (e) => {
+    if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
+        navToggle.classList.remove("active");
+        navMenu.classList.remove("show");
+    }
+});
+
+</script>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contact-page">
+
+        <section class="contact-title">
+            <p class="eyebrow">ESTAMOS PARA AYUDARTE</p>
+            <h1>Contacto</h1>
+            <p>
+                Déjanos tu consulta o comunícate directamente con nosotros.
+            </p>
+        </section>
+
+        <div class="contact-layout">
+
+            <!-- FORMULARIO -->
+            <section class="contact-form-panel">
+
+                <h2>Envíanos un mensaje</h2>
+
+                <form id="local-contact-form">
+
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text"
+                        placeholder="Tu nombre" required>
+
+                    <label for="correo">Correo electrónico *</label>
+                    <input id="correo" name="correo" type="email"
+                        placeholder="tunombre@correo.com" required>
+
+                    <label for="telefono">Número de teléfono</label>
+                    <input id="telefono" name="telefono" type="tel"
+                        placeholder="Tu teléfono">
+
+                    <label for="comentario">Comentario</label>
+                    <textarea id="comentario" name="comentario" rows="6"
+                        placeholder="Escribe tu consulta..." required></textarea>
+
+                    <button type="submit">Enviar mensaje</button>
+
+                    <p class="form-note" id="form-note">
+                        Para recibir mensajes mediante este formulario
+                        se necesita conectar un servicio de correo o backend.
+                    </p>
+
+                </form>
+
+            </section>
+
+            <!-- INFORMACIÓN DE CONTACTO -->
+            <aside class="contact-details">
+
+                <h2>Contáctanos</h2>
+
+                <div class="contact-block">
+                    <h3>Dirección</h3>
+                    <p>Santa Anita, Lima, Perú</p>
+                </div>
+
+                <div class="contact-block">
+                    <h3>WhatsApp</h3>
+                    <p>
+                        <a href="https://wa.me/51973675709"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            973 675 709
+                        </a>
+                    </p>
+                </div>
+
+                <div class="contact-block">
+                    <h3>Nuestras redes sociales</h3>
+
+                    <div class="contact-social-buttons">
+
+                        <a class="btn-whatsapp"
+                            href="https://wa.me/51973675709"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            ☎ CONTACTAR POR WHATSAPP
+                        </a>
+
+                        <a class="btn-facebook"
+                            href="https://www.facebook.com/photo.php?fbid=122115764523503482&amp;set=a.122107193271503482&amp;type=3&amp;mibextid=rS40aB7S9Ucbxw6v"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            f VISITAR FACEBOOK
+                        </a>
+
+                        <a class="btn-tiktok"
+                            href="https://www.tiktok.com/@gabrielgomezch"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            ♪ SEGUIR EN TIKTOK
+                        </a>
+
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="local-footer">
+        © Gabriel Gomez - Todos los derechos reservados.
+    </footer>
+
+    <!-- BOTONES FLOTANTES CIRCULARES -->
+    <div class="redes-flotantes">
+
+        <!-- WHATSAPP -->
+        <a class="red-social whatsapp-flotante"
+            href="https://wa.me/51973675709"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contactar por WhatsApp">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.4 3.8 3.4.5.2.9.4 1.2.5.5.2 1 .2 1.3.1.4-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/>
+            </svg>
+
+        </a>
+
+        <!-- FACEBOOK -->
+        <a class="red-social facebook-flotante"
+            href="https://www.facebook.com/photo.php?fbid=122115764523503482&amp;set=a.122107193271503482&amp;type=3&amp;mibextid=rS40aB7S9Ucbxw6v"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visitar Facebook">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/>
+            </svg>
+
+        </a>
+
+        <!-- TIKTOK -->
+        <a class="red-social tiktok-flotante"
+            href="https://www.tiktok.com/@gabrielgomezch"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visitar TikTok">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M19.6 6.3a5.5 5.5 0 0 1-3.4-3.1A5.2 5.2 0 0 1 15.8 2h-3.5v13.5a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a7 7 0 1 0 5.5 6.8V9.1a9 9 0 0 0 5.3 1.7V7.3c-.5 0-1-.3-1.5-1z"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="./js/colecciones.js" defer></script>
+    <script src="./js/contacto.js" defer></script>
+
+</body>
+</html>
