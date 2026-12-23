@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios | Vidriería Gomez Glass</title>
+<meta name="description" content="Servicios de Vidriería Gomez Glass: ventanas y mamparas, puertas, barandas, techos, muebles a medida y drywall en Santa Anita, Lima.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/contacto.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.vd{background:#fff;color:#0b2530;font:400 1rem/1.5 Manrope,Arial,sans-serif;padding:clamp(2.5rem,7vw,5rem) 1rem}
+.vd *{box-sizing:border-box;margin:0}
+.vd-caja{max-width:1280px;margin:auto}
+.vd h1,.vd h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1}
+.vd h1{font-size:clamp(3rem,9vw,6.5rem)}
+.vd h1 span{color:#0a8fa3}
+.vd-intro{margin-bottom:2rem;font-size:1.1rem}
+.vd-galeria{display:flex;flex-direction:column;gap:10px}
+.vd-panel{position:relative;overflow:hidden;border-radius:18px;height:440px;color:#fff;cursor:pointer;background:#173f4a}
+.vd-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vd-info{position:absolute;inset:auto 0 0;padding:5rem 1.25rem 1.25rem;background:linear-gradient(transparent,#041419e6 45%)}
+.vd h3{font-size:2.1rem}
+.vd-mas{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;margin-top:.5rem}
+.vd button{font:700 .9rem Manrope,Arial,sans-serif;cursor:pointer;color:#fff;background:#0006;border:2px solid #fff;border-radius:99px;padding:.4rem 1rem}
+.vd button[aria-pressed="true"]{background:#ffc83d;border-color:#ffc83d;color:#0b2530}
+.vd :focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
+.vd-series{display:flex;flex-wrap:wrap;gap:.4rem}
+.vd-cotizar{margin-top:1.5rem;background:#0b2530;color:#fff;border-radius:18px;padding:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.vd-cotizar a{background:#ffc83d;color:#0b2530;font-weight:700;text-decoration:none;padding:.9rem 1.8rem;border-radius:99px}
+@media(min-width:1000px){
+  .vd-galeria{flex-direction:row;height:620px}
+  .vd-panel{flex:1;height:auto;min-width:0;transition:flex .5s}
+  .vd-panel.activo{flex:5}
+  .vd-panel:not(.activo) .vd-info{top:0;padding:1.25rem 0;display:flex;justify-content:center;align-items:flex-end;background:#04141966}
+  .vd-panel:not(.activo) h3{writing-mode:vertical-rl;transform:rotate(180deg);font-size:1.7rem}
+  .vd-panel:not(.activo) .vd-mas{display:none}
+}
+@media(prefers-reduced-motion:reduce){.vd-panel{transition:none!important}}
+
+/* NAVBAR */
+.navbar{width:100%;background:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.nav-container{max-width:1200px;height:75px;margin:auto;padding:0 25px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{display:flex;align-items:center}
+.nav-logo img{width:150px;height:auto;object-fit:contain}
+.nav-menu{display:flex;align-items:center;gap:35px;list-style:none;margin:0;padding:0}
+.nav-link{text-decoration:none;color:#333;font-size:16px;font-weight:500;transition:color .3s}
+.nav-link:hover,.nav-link.active{color:#2563eb}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:6px;background:none;border:none;padding:8px;cursor:pointer}
+.nav-toggle span{width:25px;height:3px;background:#222;border-radius:5px;transition:.3s}
+@media(max-width:768px){
+  .nav-container{height:65px;padding:0 20px}
+  .nav-logo img{width:120px}
+  .nav-toggle{display:flex;z-index:1001}
+  .nav-menu{position:absolute;top:65px;left:0;width:100%;background:#fff;flex-direction:column;gap:0;padding:10px 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s;box-shadow:0 8px 15px rgba(0,0,0,.08)}
+  .nav-menu.show{opacity:1;visibility:visible;transform:translateY(0)}
+  .nav-menu li{width:100%;text-align:center}
+  .nav-link{display:block;padding:18px}
+  .nav-toggle.active span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+  .nav-toggle.active span:nth-child(2){opacity:0}
+  .nav-toggle.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+}
+/* BOTONES FLOTANTES */
+.redes-flotantes{position:fixed;right:15px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:13px;z-index:99999}
+.red-social{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff!important;box-shadow:0 3px 12px rgba(0,0,0,.25);transition:.3s}
+.red-social:hover{transform:scale(1.13)}
+.red-social svg{width:25px;height:25px;fill:currentColor}
+.whatsapp-flotante{background:#25D366}
+.facebook-flotante{background:#1877F2}
+.tiktok-flotante{background:#111}
+@media(max-width:749px){
+  .redes-flotantes{right:10px;gap:10px}
+  .red-social{width:43px;height:43px}
+  .red-social svg{width:22px;height:22px}
+}
+@media(min-width:1000px){.vd{padding-left:80px;padding-right:80px}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img class="logo" src="img/logo.png" alt="Vidriería Gomez Glass"></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link">Inicio</a></li>
+      <li><a href="productos.html" class="nav-link">Productos</a></li>
+      <li><a href="#" class="nav-link active">Servicios</a></li>
+      <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+<main>
+<section class="vd" id="servicios">
+  <div class="vd-caja">
+    <h1>Vidrio, aluminio <span>y metal</span></h1>
+    <p class="vd-intro">Elija sus servicios y pida su cotización.</p>
+    <div class="vd-galeria">
+      <article class="vd-panel activo" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1525570665650-76bb26af503d?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Ventanas y mamparas" loading="lazy">
+        <div class="vd-info"><h3>Ventanas y mamparas</h3><div class="vd-mas"><p>Elija su serie y deje entrar la luz.</p><div class="vd-series"><button data-s="Ventanas/mamparas serie 25">Serie 25</button><button data-s="Ventanas/mamparas serie 35">Serie 35</button><button data-s="Ventanas/mamparas serie 42">Serie 42</button><button data-s="Ventanas/mamparas serie 62">Serie 62</button><button data-s="Ventanas/mamparas serie 80">Serie 80</button><button data-s="Ventanas/mamparas serie 71">Serie 71</button><button data-s="Ventanas/mamparas sistema Nova">Sistema Nova</button></div></div></div>
+      </article>
+      <article class="vd-panel" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1549492761-123cdcb927aa?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Puertas en aluminio y metal" loading="lazy">
+        <div class="vd-info"><h3>Puertas en aluminio y metal</h3><div class="vd-mas"><p>Para ingresos, interiores y locales.</p><button class="vd-elegir" data-s="Puertas en aluminio y metal">Agregar</button></div></div>
+      </article>
+      <article class="vd-panel" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1704655295061-53b76e73bf0f?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Barandas de vidrio y acero inoxidable" loading="lazy">
+        <div class="vd-info"><h3>Barandas de vidrio y acero inoxidable</h3><div class="vd-mas"><p>Escaleras, balcones y terrazas.</p><button class="vd-elegir" data-s="Barandas de vidrio y acero inoxidable">Agregar</button></div></div>
+      </article>
+      <article class="vd-panel" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1769503236428-7773271074cf?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Techos sol y sombra" loading="lazy">
+        <div class="vd-info"><h3>Techos sol y sombra</h3><div class="vd-mas"><p>Disfrute su patio o azotea.</p><button class="vd-elegir" data-s="Techos sol y sombra">Agregar</button></div></div>
+      </article>
+      <article class="vd-panel" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1530491396055-5aca4203edbf?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Techos con estructura metálica" loading="lazy">
+        <div class="vd-info"><h3>Techos con estructura metálica</h3><div class="vd-mas"><p>Coberturas para cocheras y patios.</p><button class="vd-elegir" data-s="Techos con estructura metálica">Agregar</button></div></div>
+      </article>
+      <article class="vd-panel" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1718939045285-b67f9e9f9f8b?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Muebles a medida" loading="lazy">
+        <div class="vd-info"><h3>Muebles a medida</h3><div class="vd-mas"><p>Diseñados según su espacio.</p><button class="vd-elegir" data-s="Muebles a medida">Agregar</button></div></div>
+      </article>
+      <article class="vd-panel" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1768321917129-80494daec0e9?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Drywall" loading="lazy">
+        <div class="vd-info"><h3>Drywall</h3><div class="vd-mas"><p>Tabiques, cielos rasos y divisiones.</p><button class="vd-elegir" data-s="Drywall">Agregar</button></div></div>
+      </article>
+    </div>
+    <div class="vd-cotizar">
+      <p id="vd-resumen" aria-live="polite">Aún no ha elegido ningún servicio.</p>
+      <a id="vd-wsp" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="local-footer">© Gabriel Gomez - Todos los derechos reservados.</footer>
+<div class="redes-flotantes">
+  <a class="red-social whatsapp-flotante" href="https://wa.me/51973675709" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.4 3.8 3.4.5.2.9.4 1.2.5.5.2 1 .2 1.3.1.4-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+  <a class="red-social facebook-flotante" href="https://www.facebook.com/photo.php?fbid=122115764523503482&amp;set=a.122107193271503482&amp;type=3&amp;mibextid=rS40aB7S9Ucbxw6v" target="_blank" rel="noopener noreferrer" aria-label="Visitar Facebook">
+    <svg viewBox="0 0 24 24"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
+  </a>
+  <a class="red-social tiktok-flotante" href="https://www.tiktok.com/@gabrielgomezch" target="_blank" rel="noopener noreferrer" aria-label="Visitar TikTok">
+    <svg viewBox="0 0 24 24"><path d="M19.6 6.3a5.5 5.5 0 0 1-3.4-3.1A5.2 5.2 0 0 1 15.8 2h-3.5v13.5a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a7 7 0 1 0 5.5 6.8V9.1a9 9 0 0 0 5.3 1.7V7.3c-.5 0-1-.3-1.5-1z"/></svg>
+  </a>
+</div>
+<script>
+(() => {
+  const NUMERO = "51973675709";
+  const raiz = document.getElementById("servicios");
+  const botones = [...raiz.querySelectorAll("button[data-s]")];
+  const resumen = document.getElementById("vd-resumen");
+  const enlace = document.getElementById("vd-wsp");
+
+  function actualizar() {
+    const lista = botones.filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.s);
+    resumen.textContent = lista.length ? "Su pedido: " + lista.join(", ") : "Aún no ha elegido ningún servicio.";
+    const mensaje = "Hola, quiero una cotización" + (lista.length ? " de: " + lista.join(", ") : "") + ".";
+    enlace.href = `https://wa.me/${NUMERO}?text=${encodeURIComponent(mensaje)}`;
+  }
+
+  botones.forEach(b => {
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      const activo = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", activo);
+      if (b.classList.contains("vd-elegir")) b.textContent = activo ? "Agregado ✓" : "Agregar";
+      actualizar();
+    });
+  });
+  actualizar();
+})();
+
+const paneles=[...document.querySelectorAll(".vd-panel")];
+paneles.forEach(p=>["mouseenter","focusin","click"].forEach(e=>p.addEventListener(e,()=>paneles.forEach(x=>x.classList.toggle("activo",x===p)))));
+
+(() => {
+  const boton = document.getElementById("navToggle");
+  const menu = document.getElementById("navMenu");
+  const cerrar = () => { boton.classList.remove("active"); menu.classList.remove("show"); };
+  boton.addEventListener("click", () => { boton.classList.toggle("active"); menu.classList.toggle("show"); });
+  menu.querySelectorAll(".nav-link").forEach(a => a.addEventListener("click", cerrar));
+  document.addEventListener("click", e => { if (!boton.contains(e.target) && !menu.contains(e.target)) cerrar(); });
+})();
+</script>
+</body>
+</html>
