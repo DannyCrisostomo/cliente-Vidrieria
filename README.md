@@ -1,104 +1,69 @@
+# Vidriería Gomez Glass — Página web
 
-# 📚 Nombre de la Librería
+Sitio web hecho con HTML, CSS y JavaScript, adaptado a celulares y computadoras.
 
-Descripción breve de la librería, su propósito y las funcionalidades que ofrece. Diseñada para facilitar el desarrollo y mejorar la productividad de los desarrolladores.
+## Páginas
 
-## 🚀 Características
+| Archivo | Contenido |
+|---|---|
+| `index.html` | Inicio |
+| `productos.html` | Productos |
+| `servicio.html` | Servicios y pedido de cotización por WhatsApp |
+| `contacto.html` | Datos de contacto, redes sociales y formulario |
 
-- Fácil de implementar.
-- Código limpio y reutilizable.
-- Diseño modular.
-- Compatible con diferentes proyectos.
-- Personalizable según las necesidades del desarrollador.
+## Carpetas
 
-## 📦 Instalación
+- `css/`: estilos (`style.css`, `contacto.css`)
+- `js/`: funciones (`colecciones.js`, `contacto.js`)
+- `img/`: imágenes, incluidos `logo.png` e `icono.png`
 
-Clona el repositorio:
+## Cómo ver la página
 
-```bash
-git clone https://github.com/usuario/nombre-libreria.git
-```
+1. Descargue la carpeta completa y descomprímala.
+2. Abra `index.html` con Chrome, Edge, Firefox o Safari.
 
-Accede al directorio:
+No mueva los archivos de su carpeta, porque dejarían de verse los estilos o las imágenes. Se necesita internet para cargar las fuentes y las fotos de Servicios.
 
-```bash
-cd nombre-libreria
-```
+## Servicios
 
-## 💻 Uso
+- Ventanas y mamparas: series 25, 35, 42, 62, 71, 80 y sistema Nova
+- Puertas en aluminio y metal
+- Barandas de vidrio y acero inoxidable
+- Techos sol y sombra
+- Techos con estructura metálica
+- Muebles en general a medida
+- Drywall
 
-Importa la librería en tu proyecto:
+El visitante marca lo que necesita y pulsa **Cotizar por WhatsApp**. Se abre un mensaje con su pedido, listo para enviar.
 
-```javascript
-import Libreria from './src/libreria.js';
-```
+## Datos de contacto
 
-Ejemplo básico:
+- WhatsApp: 973 675 709
+- Ubicación: Santa Anita, Lima, Perú
+- TikTok: @gabrielgomezch
+- Facebook: enlazado desde los botones de la página
 
-```javascript
-const app = new Libreria();
+## Cómo hacer cambios
 
-app.init();
-```
+Haga una copia de seguridad y edite con un editor como Visual Studio Code.
 
-## 📁 Estructura del Proyecto
+- **Número de WhatsApp:** busque `51973675709` en todos los archivos y reemplácelo. Cambie también el texto `973 675 709` en `contacto.html`.
+- **Fotos de Servicios:** guarde la suya en `img/` y cambie el `src` de la imagen en `servicio.html`, por ejemplo `src="img/puertas.jpg"`.
+- **Textos:** modifique solo lo que está entre las etiquetas, por ejemplo entre `<p>` y `</p>`.
+- **Menú:** se repite en cada página, así que un cambio debe hacerse en todas.
 
-```text
-nombre-libreria/
-│
-├── src/
-│   └── libreria.js
-│
-├── css/
-│   └── style.css
-│
-├── examples/
-│   └── index.html
-│
-├── README.md
-└── LICENSE
-```
+## Antes de publicar
 
-## 🛠️ Tecnologías
+- [ ] Reemplazar las fotos de ejemplo (Unsplash) por fotos de trabajos propios.
+- [ ] Conectar el formulario de contacto a un servicio de correo o backend. **Mientras no se conecte, no se deben esperar mensajes por esa vía.**
+- [ ] Comprobar que «Servicios» aparezca en el menú de todas las páginas.
+- [ ] Probar los botones de WhatsApp, Facebook y TikTok.
+- [ ] Revisar la página en un celular y en una computadora.
 
-- HTML5
-- CSS3
-- JavaScript
+## Publicación
 
-## ⚙️ Configuración
+Se necesita un hosting (por ejemplo Netlify, Hostinger o GitHub Pages) y, si se desea, un dominio propio. Suba la carpeta completa, con `index.html` en la raíz.
 
-Personaliza las opciones de la librería según los requerimientos de tu proyecto.
+## Créditos
 
-Consulta los ejemplos disponibles para conocer las diferentes funcionalidades.
-
-## 📸 Demo
-
-Puedes visualizar una demostración de la librería aquí:
-
-[Ver Demo](https://usuario.github.io/nombre-libreria/)
-
-## 🤝 Contribuciones
-
-Las contribuciones son bienvenidas.
-
-1. Haz un Fork del repositorio.
-2. Crea una nueva rama.
-3. Realiza tus cambios.
-4. Envía un Pull Request.
-
-## 📄 Licencia
-
-Este proyecto está bajo la licencia MIT.
-
-Consulta el archivo [LICENSE](LICENSE) para más información.
-
-## 👨‍💻 Autor
-
-**Danny Crisostomo**
-
-- GitHub: [@DannyCrisostomo](https://github.com/DannyCrisostomo)
-- Portafolio: [dctech.dev](https://dctech.dev)
-
----
-
-⭐ Si esta librería te resulta útil, considera darle una estrella al repositorio.
+© Gabriel Gomez. Todos los derechos reservados.
